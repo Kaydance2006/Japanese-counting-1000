@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Kazu Quest! 数クエスト - Learn to Count in Japanese</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔢</text></svg>" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="petals"></div>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen active">
+    <div class="home-wrap">
+      <h1 class="title-logo"><span class="jp">数クエスト</span><br>Kazu Quest!</h1>
+      <p class="subtitle">Learn to count in Japanese, from 1 all the way to 10,000!</p>
+      <div class="home-buttons">
+        <button class="big-btn primary" id="btn-play">▶ Play</button>
+        <button class="big-btn" id="btn-garage">🧢 Garage</button>
+      </div>
+      <div class="home-stats">
+        <div class="coin-pill">🪙 <span id="home-coins">0</span></div>
+      </div>
+      <div class="mascot-row">
+        <span class="mascot bounce">🏃</span>
+        <span class="mascot bounce delay1">🚗</span>
+        <span class="mascot bounce delay2">🐵</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVEL SELECT -->
+  <section id="screen-levels" class="screen">
+    <header class="bar">
+      <button class="icon-btn back" data-nav="screen-home">⟵</button>
+      <h2>Choose a World</h2>
+      <div class="coin-pill">🪙 <span id="levels-coins">0</span></div>
+    </header>
+    <div id="level-grid" class="level-grid"></div>
+  </section>
+
+  <!-- LEARN (flashcards) -->
+  <section id="screen-learn" class="screen">
+    <header class="bar">
+      <button class="icon-btn back" data-nav="screen-levels">⟵</button>
+      <h2 id="learn-title">Learn</h2>
+      <span></span>
+    </header>
+    <div class="flashcard-wrap">
+      <div class="flashcard" id="flashcard">
+        <div class="fc-numeral" id="fc-numeral">1</div>
+        <div class="fc-kanji" id="fc-kanji">一</div>
+        <div class="fc-hira" id="fc-hira">いち</div>
+        <div class="fc-romaji" id="fc-romaji">ichi</div>
+        <button class="speak-btn" id="fc-speak">🔊 Hear it</button>
+      </div>
+      <div class="flash-nav">
+        <button class="big-btn" id="fc-prev">⟵ Prev</button>
+        <span id="fc-counter">1 / 10</span>
+        <button class="big-btn" id="fc-next">Next ⟶</button>
+      </div>
+      <button class="big-btn primary" id="fc-ready">I'm Ready to Play! 🎮</button>
+    </div>
+  </section>
+
+  <!-- MODE SELECT -->
+  <section id="screen-modes" class="screen">
+    <header class="bar">
+      <button class="icon-btn back" data-nav="screen-levels">⟵</button>
+      <h2 id="modes-title">World</h2>
+      <span></span>
+    </header>
+    <div class="mode-grid">
+      <button class="mode-card" id="mode-learn">
+        <div class="mode-emoji">📖</div>
+        <div class="mode-name">Learn</div>
+        <div class="mode-desc">Flashcards first!</div>
+      </button>
+      <button class="mode-card" id="mode-mc">
+        <div class="mode-emoji">🎧</div>
+        <div class="mode-name">Listen &amp; Choose</div>
+        <div class="mode-desc">Hear it, pick it</div>
+        <div class="mode-stars" data-mode="mc"></div>
+      </button>
+      <button class="mode-card" id="mode-typing">
+        <div class="mode-emoji">⌨️</div>
+        <div class="mode-name">Type What You Hear</div>
+        <div class="mode-desc">Hear it, type it</div>
+        <div class="mode-stars" data-mode="typing"></div>
+      </button>
+      <button class="mode-card" id="mode-runner">
+        <div class="mode-emoji">🏁</div>
+        <div class="mode-name">Arcade Dash</div>
+        <div class="mode-desc">Run for points!</div>
+        <div class="mode-stars" data-mode="runner"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- MULTIPLE CHOICE GAME -->
+  <section id="screen-mc" class="screen">
+    <header class="bar">
+      <button class="icon-btn back" data-nav="screen-modes">⟵</button>
+      <div class="hearts" id="mc-hearts">❤️❤️❤️</div>
+      <div class="progress-text"><span id="mc-qnum">1</span>/<span id="mc-qtotal">10</span></div>
+    </header>
+    <div class="quiz-wrap">
+      <button class="speak-btn giant" id="mc-speak">🔊<br>Play Sound</button>
+      <p class="hint">What number did you hear?</p>
+      <div class="choice-grid" id="mc-choices"></div>
+      <div class="streak-badge" id="mc-streak" style="visibility:hidden">🔥 x0</div>
+    </div>
+  </section>
+
+  <!-- TYPING GAME -->
+  <section id="screen-typing" class="screen">
+    <header class="bar">
+      <button class="icon-btn back" data-nav="screen-modes">⟵</button>
+      <div class="hearts" id="typing-hearts">❤️❤️❤️</div>
+      <div class="progress-text"><span id="typing-qnum">1</span>/<span id="typing-qtotal">10</span></div>
+    </header>
+    <div class="quiz-wrap">
+      <button class="speak-btn giant" id="typing-speak">🔊<br>Play Sound</button>
+      <p class="hint">Type the romaji you hear (e.g. "yon")</p>
+      <form id="typing-form" autocomplete="off">
+        <input type="text" id="typing-input" placeholder="type here..." autocapitalize="off" spellcheck="false" />
+        <button type="submit" class="big-btn primary">Check ✔</button>
+      </form>
+      <div id="typing-feedback" class="feedback"></div>
+      <div class="streak-badge" id="typing-streak" style="visibility:hidden">🔥 x0</div>
+    </div>
+  </section>
+
+  <!-- RUNNER / ARCADE GAME -->
+  <section id="screen-runner" class="screen">
+    <header class="bar">
+      <button class="icon-btn back" data-nav="screen-modes">⟵</button>
+      <div class="hearts" id="runner-hearts">❤️❤️❤️</div>
+      <div class="coin-pill">🪙 <span id="runner-score">0</span></div>
+    </header>
+    <div class="runner-stage" id="runner-stage">
+      <div class="runner-track" id="runner-track">
+        <div class="runner-sprite" id="runner-sprite">🏃</div>
+        <div class="runner-goal">🏁</div>
+      </div>
+      <div class="runner-progress-bar"><div class="runner-progress-fill" id="runner-progress-fill"></div></div>
+    </div>
+    <div class="quiz-wrap">
+      <button class="speak-btn giant" id="runner-speak">🔊<br>Play Sound</button>
+      <p class="hint">Jump on the right gate!</p>
+      <div class="choice-grid" id="runner-choices"></div>
+      <div class="streak-badge" id="runner-streak" style="visibility:hidden">🔥 x0</div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-results" class="screen">
+    <div class="results-wrap">
+      <canvas id="confetti-canvas"></canvas>
+      <div class="results-card">
+        <h2 id="results-title">Great Job!</h2>
+        <div class="results-stars" id="results-stars">⭐⭐⭐</div>
+        <p id="results-summary">8 / 10 correct</p>
+        <p class="coin-earned">🪙 +<span id="results-coins">0</span></p>
+        <div class="results-buttons">
+          <button class="big-btn" id="results-retry">🔁 Retry</button>
+          <button class="big-btn" id="results-modes">🗂 Modes</button>
+          <button class="big-btn primary" id="results-levels">🗺 Worlds</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARAGE / SHOP -->
+  <section id="screen-garage" class="screen">
+    <header class="bar">
+      <button class="icon-btn back" data-nav="screen-home">⟵</button>
+      <h2>Garage</h2>
+      <div class="coin-pill">🪙 <span id="garage-coins">0</span></div>
+    </header>
+    <div id="garage-grid" class="garage-grid"></div>
+  </section>
+
+</div>
+
+<div id="sound-banner" class="sound-banner">🔈 Tap anywhere to turn on sound &amp; voice!</div>
+
+<script src="js/numbers.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/confetti.js"></script>
+<script src="js/game-common.js"></script>
+<script src="js/game-mc.js"></script>
+<script src="js/game-typing.js"></script>
+<script src="js/game-runner.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
